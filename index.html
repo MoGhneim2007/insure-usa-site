@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Insure USA Corp | Illinois Insurance Agency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Insure USA Corp is an independent Illinois insurance agency offering auto, home, commercial, and life insurance with personalized service and competitive quotes." />
+  <style>
+    :root {
+      --primary: #b91c1c;          /* deep red */
+      --primary-light: #ef4444;    /* bright red */
+      --accent: #f97316;
+      --bg: #f9fafb;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --shadow-subtle: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --transition-fast: 0.2s ease;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Nav */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(249, 250, 251, 0.9);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 20%, #ffffff, var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-phone {
+      display: none;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .nav-phone strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+      background: #ffffff;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      padding: 0.4rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      margin: 4px 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* Mobile nav state */
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        inset: 56px 1rem auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.9rem 1rem;
+        border-radius: var(--radius-md);
+        background: #ffffff;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-phone {
+        display: none;
+      }
+
+      .nav-cta .btn-outline {
+        display: none;
+      }
+
+      .nav-cta .btn-primary {
+        font-size: 0.86rem;
+        padding-inline: 0.9rem;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 4.5rem 0 3.8rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 3rem;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(209, 213, 219, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    .hero-title span {
+      color: var(--primary-light);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--primary-light);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.4rem;
+      font-size: 0.82rem;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .hero-stat-label {
+      color: var(--muted);
+    }
+
+    .hero-stat-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* Hero visual card */
+
+    .hero-card {
+      border-radius: 24px;
+      background: radial-gradient(circle at 0% 0%, #ffffff, #fee2e2);
+      padding: 1.6rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .hero-card {
+        padding: 1.9rem 1.7rem;
+      }
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hero-chip {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.06);
+      color: #b91c1c;
+      border: 1px solid rgba(248, 113, 113, 0.7);
+    }
+
+    .hero-lines-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-line-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 0.75rem 0.8rem;
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-line-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .hero-line-main {
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .hero-line-tag {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .hero-summary {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-summary strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-contact-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f9fafb;
+      font-size: 0.78rem;
+    }
+
+    .hero-contact-label {
+      color: #e5e7eb;
+    }
+
+    .hero-contact-phone {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero-contact-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(209, 213, 219, 0.4);
+      font-size: 0.7rem;
+      color: #e5e7eb;
+    }
+
+    .hero-accent-circle {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.3), transparent 70%);
+      inset: auto -60px -80px auto;
+      pointer-events: none;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.9rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0 auto;
+    }
+
+    /* Products / Lines */
+
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(248, 113, 113, 0.7);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card-list {
+      margin-top: 0.3rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .card-list li::before {
+      content: "• ";
+      color: var(--primary-light);
+    }
+
+    .card-footer {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--primary-light);
+      font-weight: 500;
+    }
+
+    /* Why Us */
+
+    .why-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 900px) {
+      .why-grid {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      color: var(--muted);
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #16a34a;
+      margin-top: 2px;
+      background: #ecfdf3;
+    }
+
+    .why-side-card {
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      background: radial-gradient(circle at 0 0, #ffffff, #fee2e2);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mini-stat-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .mini-stat span:first-child {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mini-stat span:last-child {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Testimonials */
+
+    .testimonials {
+      background: radial-gradient(circle at top, #fee2e2, #f9fafb);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .testimonial-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .testimonial-card {
+      border-radius: var(--radius-lg);
+      padding: 1rem 1rem;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .testimonial-quote {
+      color: var(--muted);
+    }
+
+    .testimonial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+    }
+
+    .testimonial-tag {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .stars {
+      font-size: 0.75rem;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 880px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.3rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #374151;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(209, 213, 219, 0.95);
+      padding: 0.5rem 0.6rem;
+      font: inherit;
+      font-size: 0.86rem;
+      background: #f9fafb;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4);
+      background: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-footnote {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-details {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--primary-light);
+      margin-top: 1px;
+    }
+
+    .detail-body strong {
+      display: block;
+      color: #374151;
+      font-size: 0.85rem;
+    }
+
+    .hours-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .hours-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(209, 213, 219, 0.8);
+      padding: 1.3rem 0 1.3rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <div class="logo-mark">IU</div>
+        <div class="logo-text">
+          <span class="logo-title">Insure USA Corp</span>
+          <span class="logo-subtitle">Illinois Independent Insurance Agency</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Coverage</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <div class="nav-phone">
+          Call us: <strong>708-770-6162</strong>
+        </div>
+        <button class="btn btn-outline" onclick="scrollToSection('contact')">
+          Email us
+        </button>
+        <button class="btn btn-primary" onclick="scrollToSection('contact')">
+          Get a quote
+        </button>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            Local, independent, and on your side in Illinois.
+          </div>
+          <h1 class="hero-title">
+            Insurance that protects your <span>family, business, and future.</span>
+          </h1>
+          <p class="hero-subtitle">
+            At <strong>Insure USA Corp</strong>, we shop multiple top-rated carriers
+            to find coverage that actually fits your life — not just a one-size-fits-all policy.
+          </p>
+
+          <div class="hero-badges">
+            <div class="hero-badge">Auto • Home • Business • Life</div>
+            <div class="hero-badge">Personal advisor — not a call center</div>
+            <div class="hero-badge">Illinois-focused, locally rooted</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('contact')">
+              Start your free quote
+            </button>
+            <button class="btn btn-outline" onclick="scrollToSection('services')">
+              Explore coverage options
+            </button>
+          </div>
+
+          <p class="hero-note">
+            <strong>No obligation.</strong> We’ll walk you through your options in plain English.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">Average response time</span>
+              <span class="hero-stat-value">&lt; 1 business day</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Policy reviews</span>
+              <span class="hero-stat-value">Free, anytime</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Service area</span>
+              <span class="hero-stat-value">State of Illinois</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Sample insurance snapshot">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Coverage snapshot</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Examples of how we can bundle &amp; protect.</div>
+            </div>
+            <div class="hero-chip">Custom Illinois plan</div>
+          </div>
+
+          <div class="hero-lines-grid">
+            <div class="hero-line-card">
+              <div class="hero-line-label">For your car</div>
+              <div class="hero-line-main">Auto Insurance</div>
+              <div class="hero-line-tag">Liability • Collision • Comprehensive</div>
+            </div>
+            <div class="hero-line-card">
+              <div class="hero-line-label">For your home</div>
+              <div class="hero-line-main">Homeowners</div>
+              <div class="hero-line-tag">Property • Liability • Personal property</div>
+            </div>
+            <div class="hero-line-card">
+              <div class="hero-line-label">For your business</div>
+              <div class="hero-line-main">Commercial</div>
+              <div class="hero-line-tag">General liability • BOP • Workers’ comp</div>
+            </div>
+            <div class="hero-line-card">
+              <div class="hero-line-label">For your loved ones</div>
+              <div class="hero-line-main">Life &amp; Health</div>
+              <div class="hero-line-tag">Term • Whole • Key person</div>
+            </div>
+          </div>
+
+          <p class="hero-summary">
+            <strong>Save with smart bundling.</strong> Many clients lower their overall cost by
+            placing auto, home, and umbrella with the same carrier — while improving coverage.
+          </p>
+
+          <div class="hero-contact-strip">
+            <div>
+              <div class="hero-contact-label">Have a quick question?</div>
+              <div class="hero-contact-phone">708-770-6162</div>
+            </div>
+            <div class="hero-contact-pill">
+              Monday–Friday • 9:00 AM – 6:00 PM
+            </div>
+          </div>
+
+          <div class="hero-accent-circle" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Coverage options</div>
+          <h2 class="section-title">Insurance for every part of your life</h2>
+          <p class="section-subtitle">
+            Whether you’re buying your first car, protecting a growing business, or planning for the future,
+            we’ll help you choose coverage that makes sense for life in Illinois.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-label">Personal</div>
+            <div class="card-title">Auto &amp; Vehicle Insurance</div>
+            <p class="card-body">
+              Protection for what you drive every day — and what you enjoy on weekends.
+              We’ll help you balance premiums, deductibles, and coverage limits.
+            </p>
+            <ul class="card-list">
+              <li>Cars, SUVs, and trucks</li>
+              <li>Teen drivers &amp; new drivers</li>
+              <li>Motorcycles &amp; recreational vehicles</li>
+            </ul>
+            <div class="card-footer">Ask about safe driver and multi-vehicle discounts.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Home</div>
+            <div class="card-title">Home, Renters &amp; Landlord</div>
+            <p class="card-body">
+              Your home is more than a building — it’s where life happens. We’ll review what matters most
+              and make sure it’s properly insured.
+            </p>
+            <ul class="card-list">
+              <li>Homeowners &amp; condos</li>
+              <li>Renters coverage</li>
+              <li>Landlord &amp; investment properties</li>
+            </ul>
+            <div class="card-footer">Bundle home &amp; auto to maximize savings.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Business</div>
+            <div class="card-title">Commercial &amp; Liability</div>
+            <p class="card-body">
+              From solo entrepreneurs to growing companies, we design policies that protect your operations,
+              employees, and reputation.
+            </p>
+            <ul class="card-list">
+              <li>General &amp; professional liability</li>
+              <li>Business owners policy (BOP)</li>
+              <li>Workers’ compensation &amp; commercial auto</li>
+            </ul>
+            <div class="card-footer">Coverage tailored to your industry and risk.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 1.4rem;">
+          <div class="card">
+            <div class="card-label">Life &amp; Income</div>
+            <div class="card-title">Life Insurance &amp; Income Protection</div>
+            <p class="card-body">
+              Life insurance is a financial love letter to the people you care about most. We’ll walk you through
+              term, whole, and other options without jargon.
+            </p>
+            <ul class="card-list">
+              <li>Term &amp; permanent life insurance</li>
+              <li>Mortgage protection</li>
+              <li>Key person &amp; buy–sell policies for businesses</li>
+            </ul>
+            <div class="card-footer">Plans to fit different budgets and stages of life.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Extras</div>
+            <div class="card-title">Umbrella &amp; Specialty Coverage</div>
+            <p class="card-body">
+              For higher liability needs or unique situations, umbrella and specialty policies add an extra
+              layer of protection above standard limits.
+            </p>
+            <ul class="card-list">
+              <li>Personal &amp; commercial umbrella</li>
+              <li>High-value home &amp; collections</li>
+              <li>Special events &amp; more</li>
+            </ul>
+            <div class="card-footer">Let’s talk about what keeps you up at night.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Why clients stay with us</div>
+          <h2 class="section-title">Independent agency. One team on your side.</h2>
+          <p class="section-subtitle">
+            We’re not tied to just one carrier, which means our job is to represent you —
+            comparing options, explaining trade-offs, and advocating at claim time.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <div>
+            <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">You’ll always know what you’re paying for.</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.5rem;">
+              Insurance shouldn’t feel like signing a contract you don’t understand. We slow down, ask questions,
+              and explain coverage in plain language so you can make confident decisions.
+            </p>
+
+            <ul class="checklist">
+              <li>
+                <span class="check-icon">✓</span>
+                <span><strong>Multiple quotes, one conversation.</strong> We compare top carriers and walk through the differences with you.</span>
+              </li>
+              <li>
+                <span class="check-icon">✓</span>
+                <span><strong>Policy reviews, not just renewals.</strong> Life changes — your coverage should keep up. We’ll check in regularly.</span>
+              </li>
+              <li>
+                <span class="check-icon">✓</span>
+                <span><strong>Human support when it matters.</strong> If you ever have a claim, you won’t be left to figure it out alone.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="why-side-card">
+            <div>
+              <strong style="color:#111827; font-size:0.9rem;">What to expect in your first call</strong>
+              <p style="margin-top:0.2rem;">
+                We’ll ask a few simple questions about what you’re trying to protect, gather basic information,
+                and then get to work comparing options. Most quotes are ready within one business day.
+              </p>
+            </div>
+
+            <div class="mini-stat-row">
+              <div class="mini-stat">
+                <span>Average number of carriers reviewed</span>
+                <span>5–7 per quote</span>
+              </div>
+              <div class="mini-stat">
+                <span>Typical savings for new clients*</span>
+                <span>Up to 15–20%</span>
+              </div>
+            </div>
+            <p style="font-size:0.75rem; color:var(--muted);">
+              *Actual savings vary by client, carrier, and coverage. We’ll always recommend appropriate coverage
+              over cutting corners.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Client stories</div>
+          <h2 class="section-title">Real people, real peace of mind</h2>
+          <p class="section-subtitle">
+            Here’s what some of our clients say about working with us. Replace these with your own Google or
+            online reviews when you’re ready.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              “They took the time to explain every line of my policy and showed me where I was underinsured.
+              We ended up increasing coverage and still saving money by bundling.”
+            </div>
+            <div class="testimonial-footer">
+              <div>
+                <div class="testimonial-name">Sarah M.</div>
+                <div class="testimonial-tag">Home &amp; Auto Client</div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              “As a small business owner, I don’t have time to learn insurance jargon.
+              Insure USA Corp made everything easy and handled all the paperwork for my workers’ comp and liability.”
+            </div>
+            <div class="testimonial-footer">
+              <div>
+                <div class="testimonial-name">Luis R.</div>
+                <div class="testimonial-tag">Small Business Owner</div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-quote">
+              “We had a claim after a storm and they checked in on us before the adjuster did.
+              I felt like we had someone in our corner the whole time.”
+            </div>
+            <div class="testimonial-footer">
+              <div>
+                <div class="testimonial-name">The Johnson Family</div>
+                <div class="testimonial-tag">Homeowners Policy</div>
+              </div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Get started</div>
+          <h2 class="section-title">Tell us what you’d like to protect</h2>
+          <p class="section-subtitle">
+            Share a few details and we’ll follow up with personalized options. No spam, no pressure —
+            just clear information so you can decide what’s best.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Request a free quote</h3>
+            <p>
+              Fill out this quick form and we’ll reach out by phone or email. For immediate assistance,
+              feel free to call us directly.
+            </p>
+
+            <!-- FORMSPREE FORM -->
+            <!-- Replace YOUR_FORMSPREE_ENDPOINT_HERE with your actual Formspree endpoint URL -->
+            <form action="https://formspree.io/f/xblnkonb" method="POST">
+              <div class="form-grid form-grid-2">
+                <div>
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2" style="margin-top:0.8rem;">
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" />
+                </div>
+                <div>
+                  <label for="line">What do you want to insure?</label>
+                  <select id="line" name="line" required>
+                    <option value="">Select an option</option>
+                    <option value="auto">Auto / Vehicle</option>
+                    <option value="home">Home / Condo / Renters</option>
+                    <option value="business">Business / Commercial</option>
+                    <option value="life">Life / Income Protection</option>
+                    <option value="other">Multiple / Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:0.8rem;">
+                <label for="message">Anything we should know?</label>
+                <textarea id="message" name="message" placeholder="Example: I’m adding a teen driver and want to review my current policy."></textarea>
+              </div>
+
+              <div style="margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">
+                  Submit request
+                </button>
+                <div class="form-footnote">
+                  By submitting, you agree that we may contact you by phone, text, or email about your quote.
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="contact-details">
+              <div class="detail-item">
+                <div class="detail-icon">📍</div>
+                <div class="detail-body">
+                  <strong>Office location</strong>
+                  <div>Online-based agency serving all of Illinois</div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">📞</div>
+                <div class="detail-body">
+                  <strong>Phone</strong>
+                  <div>708-770-6162</div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">✉️</div>
+                <div class="detail-body">
+                  <strong>Email</strong>
+                  <div>insure.usa@yahoo.com</div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">⏰</div>
+                <div class="detail-body">
+                  <strong>Hours</strong>
+                  <div>Monday – Friday, 9:00 AM – 6:00 PM<br />Saturday by appointment</div>
+                  <div class="hours-tag">
+                    <span class="hours-dot"></span>
+                    <span>Usually responds within 1 business day</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">🤝</div>
+                <div class="detail-body">
+                  <strong>How we work</strong>
+                  <div>
+                    Independent Illinois agency representing multiple carriers. We’ll search for the right fit,
+                    then walk you through the options step by step.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.4rem; font-size:0.8rem; color:var(--muted);">
+              Prefer to start over the phone? Call us during business hours, and we’ll gather your information,
+              answer questions, and start your quote right away.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="year"></span> Insure USA Corp. All rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#services">Coverage</a>
+        <a href="#contact">Contact</a>
+        <span>Licensed in: Illinois</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Update footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function toggleNav() {
+    const nav = document.getElementById("navLinks");
+    nav.classList.toggle("open");
+  }
+
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+</body>
+</html>
